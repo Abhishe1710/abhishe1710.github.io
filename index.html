@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhishek Kumar | AI Engineer, Edge &amp; On-Device AI</title>
+<meta name="description" content="Abhishek Kumar, AI engineer in Japan building on-device and edge AI software: ONNX Runtime, C#/.NET, Python, computer vision.">
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --muted:#9da7b3; --accent:#58d5c9; --accent2:#7aa2ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 22px; }
+  nav { position:sticky; top:0; background:rgba(13,17,23,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); z-index:5; }
+  nav .wrap { display:flex; justify-content:space-between; align-items:center; height:56px; }
+  nav .links a { color:var(--muted); margin-left:20px; font-size:14px; }
+  .brand { font-weight:700; color:var(--text); }
+  header { padding:76px 0 44px; }
+  .eyebrow { color:var(--accent); font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
+  h1 { font-size:clamp(32px,5vw,50px); line-height:1.15; margin:10px 0 14px; }
+  .lead { color:var(--muted); font-size:18px; max-width:720px; }
+  .cta { margin-top:26px; display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { padding:10px 16px; border-radius:8px; border:1px solid var(--line); color:var(--text); font-weight:600; font-size:14px; }
+  .btn.primary { background:var(--accent); color:#04201d; border-color:var(--accent); }
+  section { padding:44px 0; border-top:1px solid var(--line); }
+  h2 { font-size:24px; margin:0 0 20px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { color:var(--muted); margin:6px 0 10px; font-size:15px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px; }
+  .tag { font-size:12px; padding:3px 8px; border-radius:999px; background:#1f2a37; color:#b8c7d9; border:1px solid #2b3a4c; }
+  ul.points { margin:8px 0 12px 18px; padding:0; color:var(--muted); font-size:14.5px; }
+  .metric { display:flex; gap:28px; flex-wrap:wrap; margin-top:34px; }
+  .metric div b { display:block; font-size:26px; color:var(--accent); }
+  .metric div span { color:var(--muted); font-size:13px; }
+  .role { display:grid; grid-template-columns:170px 1fr; gap:16px; padding:16px 0; border-bottom:1px dashed var(--line); }
+  .role:last-child { border-bottom:0; }
+  .when { color:var(--muted); font-size:14px; }
+  .flow { font-family: ui-monospace, Consolas, monospace; font-size:13px; color:#b8c7d9; background:#0b0f14; border:1px solid var(--line); border-radius:10px; padding:14px; overflow-x:auto; white-space:pre; }
+  footer { padding:30px 0 50px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
+  @media (max-width:640px){ .role{grid-template-columns:1fr;} nav .links a{margin-left:12px;} }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="#">Abhishek Kumar</a>
+<div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<header><div class="wrap">
+  <div class="eyebrow">AI Engineer · Edge &amp; On-Device AI · Yokohama, Japan</div>
+  <h1>I build AI software that runs close to the user: fast, private and dependable.</h1>
+  <p class="lead">At ZACROS Corporation I own AI systems for regulated biomedical quality control, from architecture and model choice to production release and maintenance. In my own projects I build Windows on-device AI with C#/.NET and ONNX Runtime, decide what runs locally versus in the cloud, and measure latency, memory and quantization quality before anything ships.</p>
+  <div class="cta">
+    <a class="btn primary" href="#projects">See projects</a>
+    <a class="btn" href="https://github.com/Abhishe1710">GitHub</a>
+    <a class="btn" href="mailto:kr2000abhishek@gmail.com">Email me</a>
+  </div>
+  <div class="metric">
+    <div><b>95%</b><span>classification accuracy in production QC</span></div>
+    <div><b>−90%</b><span>manual inspection workload</span></div>
+    <div><b>1 h → 5 min</b><span>microscopy analysis (JST project)</span></div>
+  </div>
+</div></header>
+
+<section id="projects"><div class="wrap">
+  <h2>Featured projects</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>EdgePilot</h3>
+      <p>Hybrid on-device AI assistant for Windows PCs. Routes each request to NPU, GPU, CPU or cloud and explains why.</p>
+      <div class="tags"><span class="tag">C# / .NET 8</span><span class="tag">ONNX Runtime</span><span class="tag">DirectML</span><span class="tag">QNN</span><span class="tag">xUnit</span><span class="tag">CI on Windows</span></div>
+      <ul class="points">
+        <li>Routing by latency budget, memory headroom, battery, network and data sensitivity</li>
+        <li>Confidential data stays local; cloud text is PII-redacted</li>
+        <li>Timeout-based fallback, CPU always available, offline summarizer</li>
+        <li>Versioned model manifest with SHA-256 checks; trade-offs written as ADRs</li>
+      </ul>
+      <a href="https://github.com/Abhishe1710/edgepilot">Code and architecture →</a>
+    </div>
+    <div class="card">
+      <h3>odbench</h3>
+      <p>On-device AI readiness benchmark: is this model fast, small and accurate enough for this device class?</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">ONNX Runtime</span><span class="tag">INT8 quantization</span><span class="tag">GitHub Actions</span></div>
+      <ul class="points">
+        <li>p50/p95/p99 latency, cold start, peak memory and model size on any execution provider</li>
+        <li>INT8 quantization with quality drift against FP32</li>
+        <li>YAML acceptance criteria → pass/fail release report, used as a CI gate</li>
+      </ul>
+      <a href="https://github.com/Abhishe1710/odbench">Code and sample report →</a>
+    </div>
+    <div class="card">
+      <h3>Real-Time 3D Medical Volume Viewer</h3>
+      <p>Explore CT and MR scans in synchronized axial, sagittal and coronal views plus an interactive 3D surface.</p>
+      <div class="tags"><span class="tag">FastAPI</span><span class="tag">pydicom</span><span class="tag">Next.js</span><span class="tag">Three.js</span><span class="tag">Docker</span></div>
+      <ul class="points">
+        <li>DICOM and NIfTI loading with geometry validation</li>
+        <li>Inconsistent scans are rejected, never shown wrongly</li>
+        <li>22 automated tests; deployed with Docker</li>
+      </ul>
+      <a href="https://github.com/Abhishe1710/medical-volume-viewer">Code →</a>
+    </div>
+  </div>
+  <h2 style="margin-top:34px">How EdgePilot decides</h2>
+  <div class="flow">Keyboard / Voice / Pen / Camera + app context
+        │
+        ▼
+  Task profile (latency budget, memory, model size)   +   device state (NPU, GPU, RAM, battery, network)
+        │
+        ▼
+  HybridRouter ──► NPU → GPU → CPU → Cloud  (cloud only if policy and data sensitivity allow)
+        │
+        ▼
+  ResilientExecutor ── per-attempt timeout, ordered fallback, attempt log ──► answer + reason</div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="role"><div class="when">Sep 2025 – present</div><div>
+    <b>AI Engineer, ZACROS Corporation (Japan)</b>
+    <ul class="points">
+      <li>Owned an AI inspection system for biochips (YOLOv8, PatchCore) from architecture to production and maintenance: 95% accuracy, 90% less manual inspection, 85% higher throughput.</li>
+      <li>Designed a client–edge setup: Android (Kotlin) capture app plus a local PC inference server on the lab network, so images never leave the site.</li>
+      <li>Defined acceptance criteria and wrote design and verification documentation for regulated manufacturing.</li>
+      <li>JST-supported collaboration with Tokai University: microscopy analysis cut from about 1 hour to 5 minutes; Cellpose fine-tuning for cell counting.</li>
+    </ul></div></div>
+  <div class="role"><div class="when">May – Jul 2024</div><div>
+    <b>Web Development Intern, Viva Fit (India)</b>
+    <ul class="points"><li>Booking web app with secure sign-in and real-time availability; engagement +30%.</li></ul></div></div>
+  <div class="role"><div class="when">2021 – 2025</div><div>
+    <b>B.Tech., Biological Sciences and Bioengineering, IIT Kanpur</b>
+    <ul class="points"><li>Head of Show Management, Udghosh'24: led a 125-member team for Asia's largest college sports festival.</li></ul></div></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="card"><h3>Programming</h3><p>Python (production) · C# / .NET 8 · C++ · Kotlin · TypeScript · SQL</p></div>
+    <div class="card"><h3>On-device AI</h3><p>ONNX Runtime (CPU, DirectML, QNN) · INT8 quantization · latency &amp; memory profiling · hybrid local/cloud routing</p></div>
+    <div class="card"><h3>ML &amp; vision</h3><p>PyTorch · TensorFlow · OpenCV · YOLOv8 · PatchCore · Cellpose · signal processing</p></div>
+    <div class="card"><h3>Engineering</h3><p>Interface design · ADRs · pytest / xUnit · GitHub Actions · Docker · FastAPI</p></div>
+    <div class="card"><h3>Languages</h3><p>English (business) · Japanese (conversational) · Hindi (native)</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="lead">Open to AI engineering roles in Japan, especially on-device and edge AI. Based in Yokohama.</p>
+  <div class="cta">
+    <a class="btn primary" href="mailto:kr2000abhishek@gmail.com">kr2000abhishek@gmail.com</a>
+    <a class="btn" href="https://github.com/Abhishe1710">github.com/Abhishe1710</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Abhishek Kumar</div></footer>
+</body>
+</html>
