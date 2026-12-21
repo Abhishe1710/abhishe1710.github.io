@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abhishek Kumar | AI Engineer, Edge &amp; On-Device AI</title>
+<title>Abhishek Kumar | AI Engineer, Computer Vision</title>
 <meta name="description" content="Abhishek Kumar, AI engineer in Japan building on-device and edge AI software: ONNX Runtime, C#/.NET, Python, computer vision.">
 <style>
   :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --muted:#9da7b3; --accent:#58d5c9; --accent2:#7aa2ff; }
@@ -51,9 +51,9 @@
 <div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
 
 <header><div class="wrap hero"><div class="hero-text">
-  <div class="eyebrow">AI Engineer · Edge &amp; On-Device AI · Yokohama, Japan</div>
-  <h1>I build AI software that runs close to the user: fast, private and dependable.</h1>
-  <p class="lead">At ZACROS Corporation I own AI systems for regulated biomedical quality control, from architecture and model choice to production release and maintenance. In my own projects I build Windows on-device AI with C#/.NET and ONNX Runtime, decide what runs locally versus in the cloud, and measure latency, memory and quantization quality before anything ships.</p>
+  <div class="eyebrow">AI Engineer · Computer Vision · Yokohama, Japan</div>
+  <h1>I build AI software that people can actually use at work.</h1>
+  <p class="lead">At ZACROS Corporation I build computer-vision software for biomedical quality control, from model selection to deployment, and an Android app that sends images to a local inference server. I'm now learning on-device AI for PCs by building small ONNX Runtime prototypes.</p>
   <div class="cta">
     <a class="btn primary" href="#projects">See projects</a>
     <a class="btn" href="https://github.com/Abhishe1710">GitHub</a>
@@ -69,28 +69,27 @@
 </div></header>
 
 <section id="projects"><div class="wrap">
-  <h2>Featured projects</h2>
+  <h2>Personal projects (learning prototypes)</h2>
   <div class="grid">
     <div class="card">
       <h3>EdgePilot</h3>
-      <p>Hybrid on-device AI assistant for Windows PCs. Routes each request to NPU, GPU, CPU or cloud and explains why.</p>
+      <p>A prototype of a Windows AI assistant core that picks NPU, GPU, CPU or cloud for each request, built to learn C#/.NET and ONNX Runtime.</p>
       <div class="tags"><span class="tag">C# / .NET 8</span><span class="tag">ONNX Runtime</span><span class="tag">DirectML</span><span class="tag">QNN</span><span class="tag">xUnit</span><span class="tag">CI on Windows</span></div>
       <ul class="points">
-        <li>Routing by latency budget, memory headroom, battery, network and data sensitivity</li>
-        <li>Confidential data stays local; cloud text is PII-redacted</li>
-        <li>Timeout-based fallback, CPU always available, offline summarizer</li>
-        <li>Versioned model manifest with SHA-256 checks; trade-offs written as ADRs</li>
+        <li>Chooses where to run from memory, battery, network and data sensitivity</li>
+        <li>Falls back to CPU; confidential text stays local</li>
+        <li>Unit tests and CI; tested on CPU, GPU/NPU not yet measured on real hardware</li>
       </ul>
       <a href="https://github.com/Abhishe1710/edgepilot">Code and architecture →</a>
     </div>
     <div class="card">
       <h3>odbench</h3>
-      <p>On-device AI readiness benchmark: is this model fast, small and accurate enough for this device class?</p>
+      <p>A small tool that checks whether an ONNX model is fast and small enough, before and after INT8 quantization.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">ONNX Runtime</span><span class="tag">INT8 quantization</span><span class="tag">GitHub Actions</span></div>
       <ul class="points">
-        <li>p50/p95/p99 latency, cold start, peak memory and model size on any execution provider</li>
-        <li>INT8 quantization with quality drift against FP32</li>
-        <li>YAML acceptance criteria → pass/fail release report, used as a CI gate</li>
+        <li>Latency (p50/p95), memory and model size</li>
+        <li>Compares INT8 output with the original model</li>
+        <li>Simple pass/fail limits in a YAML file</li>
       </ul>
       <a href="https://github.com/Abhishe1710/odbench">Code and sample report →</a>
     </div>
@@ -106,17 +105,6 @@
       <a href="https://github.com/Abhishe1710/medical-volume-viewer">Code →</a>
     </div>
   </div>
-  <h2 style="margin-top:34px">How EdgePilot decides</h2>
-  <div class="flow">Keyboard / Voice / Pen / Camera + app context
-        │
-        ▼
-  Task profile (latency budget, memory, model size)   +   device state (NPU, GPU, RAM, battery, network)
-        │
-        ▼
-  HybridRouter ──► NPU → GPU → CPU → Cloud  (cloud only if policy and data sensitivity allow)
-        │
-        ▼
-  ResilientExecutor ── per-attempt timeout, ordered fallback, attempt log ──► answer + reason</div>
 </div></section>
 
 <section id="experience"><div class="wrap">
@@ -124,9 +112,9 @@
   <div class="role"><div class="when">Sep 2025 – present</div><div>
     <b>AI Engineer, ZACROS Corporation (Japan)</b>
     <ul class="points">
-      <li>Owned an AI inspection system for biochips (YOLOv8, PatchCore) from architecture to production and maintenance: 95% accuracy, 90% less manual inspection, 85% higher throughput.</li>
-      <li>Designed a client–edge setup: Android (Kotlin) capture app plus a local PC inference server on the lab network, so images never leave the site.</li>
-      <li>Defined acceptance criteria and wrote design and verification documentation for regulated manufacturing.</li>
+      <li>Designed and deployed AI inspection software for biochips (YOLOv8, PatchCore): 95% accuracy, 90% less manual inspection, 85% higher throughput.</li>
+      <li>Built an Android (Kotlin) app that captures test images and sends them over Wi-Fi to a local PC inference server.</li>
+      <li>Documented design and verification results in line with quality and audit standards.</li>
       <li>JST-supported collaboration with Tokai University: microscopy analysis cut from about 1 hour to 5 minutes; Cellpose fine-tuning for cell counting.</li>
     </ul></div></div>
   <div class="role"><div class="when">May – Jul 2024</div><div>
@@ -140,17 +128,17 @@
 <section id="skills"><div class="wrap">
   <h2>Skills</h2>
   <div class="grid">
-    <div class="card"><h3>Programming</h3><p>Python (production) · C# / .NET 8 · C++ · Kotlin · TypeScript · SQL</p></div>
-    <div class="card"><h3>On-device AI</h3><p>ONNX Runtime (CPU, DirectML, QNN) · INT8 quantization · latency &amp; memory profiling · hybrid local/cloud routing</p></div>
+    <div class="card"><h3>Programming</h3><p>Python (production) · Kotlin · C++ · JavaScript · SQL · AI-assisted development (vibe coding)</p></div>
+    <div class="card"><h3>On-device AI (learning)</h3><p>ONNX Runtime · INT8 quantization · latency &amp; memory benchmarking</p></div>
     <div class="card"><h3>ML &amp; vision</h3><p>PyTorch · TensorFlow · OpenCV · YOLOv8 · PatchCore · Cellpose · signal processing</p></div>
-    <div class="card"><h3>Engineering</h3><p>Interface design · ADRs · pytest / xUnit · GitHub Actions · Docker · FastAPI</p></div>
+    <div class="card"><h3>Engineering</h3><p>pytest / xUnit · GitHub Actions · Docker · FastAPI · Git</p></div>
     <div class="card"><h3>Languages</h3><p>English (business) · Japanese (conversational) · Hindi (native)</p></div>
   </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
   <h2>Contact</h2>
-  <p class="lead">Open to AI engineering roles in Japan, especially on-device and edge AI. Based in Yokohama.</p>
+  <p class="lead">Open to AI engineering roles in Japan. Based in Yokohama.</p>
   <div class="cta">
     <a class="btn primary" href="mailto:kr2000abhishek@gmail.com">kr2000abhishek@gmail.com</a>
     <a class="btn" href="https://github.com/Abhishe1710">github.com/Abhishe1710</a>
